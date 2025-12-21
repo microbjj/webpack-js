@@ -1,4 +1,5 @@
 const HtmlWebpackPlugin = require('html-webpack-plugin');
+const CopyPlugin = require("copy-webpack-plugin");
 const path = require('path');
 
 module.exports = {
@@ -9,7 +10,16 @@ module.exports = {
         path: path.resolve(__dirname, 'dist'),
         clean: true
     },
-    plugins: [new HtmlWebpackPlugin({
+    plugins: [
+        new HtmlWebpackPlugin({
         template: path.resolve(__dirname, 'public/index.html')
-    })],
+        }),
+        new CopyPlugin(
+            {
+                patterns: [
+                    { from: path.resolve(__dirname, 'public/assets'), to: path.resolve(__dirname, 'dist/assets') },
+                    { from: path.resolve(__dirname, 'public/fonts'), to: path.resolve(__dirname, 'dist/fonts') },
+                    { from: path.resolve(__dirname, 'public/favicon.ico'), to: path.resolve(__dirname, 'dist') },
+        ]})
+    ],
 };
