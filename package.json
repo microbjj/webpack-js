@@ -1,0 +1,14 @@
+{
+  "name": "weather",
+  "version": "1.0.0",
+  "description": "weather project",
+  "private": true,
+  "scripts": {
+    "start": "npx webpack --mode development",
+    "dev": "npx webpack --mode production"
+  },
+  "devDependencies": {
+    "webpack": "^5.104.1",
+    "webpack-cli": "^6.0.1"
+  }
+}
