@@ -1,4 +1,4 @@
-import './styles.css'
+import './styles.scss'
 
 function changeBg(background) {
     const el = document.querySelector('.bg')
