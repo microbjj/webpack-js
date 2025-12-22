@@ -1,3 +1,5 @@
+import './styles.css'
+
 function changeBg(background) {
     const el = document.querySelector('.bg')
     el.classList.remove('winter', 'summer', 'rainy')

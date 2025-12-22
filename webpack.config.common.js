@@ -1,3 +1,4 @@
+const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const CopyPlugin = require("copy-webpack-plugin");
 const path = require('path');
@@ -20,6 +21,15 @@ module.exports = {
                     { from: path.resolve(__dirname, 'public/assets'), to: path.resolve(__dirname, 'dist/assets') },
                     { from: path.resolve(__dirname, 'public/fonts'), to: path.resolve(__dirname, 'dist/fonts') },
                     { from: path.resolve(__dirname, 'public/favicon.ico'), to: path.resolve(__dirname, 'dist') },
-        ]})
+        ]}),
+        new MiniCssExtractPlugin(),
     ],
+    module: {
+        rules: [
+            {
+                test: /\.css$/i,
+                use: [MiniCssExtractPlugin.loader, "css-loader"],
+            },
+        ],
+    },
 };
