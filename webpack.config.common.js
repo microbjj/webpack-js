@@ -19,7 +19,6 @@ module.exports = {
             {
                 patterns: [
                     { from: path.resolve(__dirname, 'public/assets'), to: path.resolve(__dirname, 'dist/assets') },
-                    { from: path.resolve(__dirname, 'public/fonts'), to: path.resolve(__dirname, 'dist/fonts') },
                     { from: path.resolve(__dirname, 'public/favicon.ico'), to: path.resolve(__dirname, 'dist') },
         ]}),
         new MiniCssExtractPlugin(),
@@ -29,6 +28,10 @@ module.exports = {
             {
                 test: /\.css$/i,
                 use: [MiniCssExtractPlugin.loader, "css-loader"],
+            },
+            {
+                test: /\.(woff|woff2|eot|ttf|otf)$/i,
+                type: 'asset/resource',
             },
         ],
     },
